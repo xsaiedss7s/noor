@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#10271F">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>NOOR – نور</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="media/icon-192.png">
+<link rel="apple-touch-icon" href="media/icon-180.png">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/amiri-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Amiri";src:url(fonts/amiri-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Amiri";src:url(fonts/amiri-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Amiri Quran";src:url(fonts/amiri-quran-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+
+:root{
+  --green:#10271F; --green-2:#14332a; --green-deep:#0a1a15; --gold:#D5BC8D; --gold-soft:rgba(213,188,141,.55);
+  --gold-line:rgba(213,188,141,.28); --cream:#FFF4DD; --cream-dim:rgba(255,244,221,.62);
+  --shift-x:0px; --shift-y:0px; --dim:0;
+  font-size:min(1.25vw, 2vh); /* 16px bei 1280×800 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--green);color:var(--cream);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{font-family:"Inter",system-ui,sans-serif;font-feature-settings:"tnum" 1,"lnum" 1}
+.ar{font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif;direction:rtl;unicode-bidi:isolate}
+.num{font-family:"Inter",system-ui,sans-serif;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.serif{font-family:"Cormorant","Cormorant Garamond",Georgia,serif}
+
+/* ---------- Hintergrund & Rahmen ---------- */
+#bg{position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 42%, rgba(30,70,55,.55), transparent 70%),
+    radial-gradient(ellipse at 50% 120%, rgba(213,188,141,.07), transparent 55%),
+    linear-gradient(180deg,#112c23 0%,#10271F 45%,#0c201a 100%);}
+#bg::after{content:"";position:absolute;inset:0;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23D5BC8D' stroke-width='1.1'%3E%3Cpath d='M48 14 58 38 82 48 58 58 48 82 38 58 14 48 38 38Z'/%3E%3Cpath d='M24 24 48 33 72 24 63 48 72 72 48 63 24 72 33 48Z'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3Cpath d='M0 0 10 24 0 48M96 0 86 24 96 48M0 96 10 72 0 48M96 96 86 72 96 48M0 0 24 10 48 0 72 10 96 0M0 96 24 86 48 96 72 86 96 96'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:6rem 6rem;
+  -webkit-mask-image:radial-gradient(ellipse 80% 75% at 50% 45%, transparent 35%, #000 85%);mask-image:radial-gradient(ellipse 80% 75% at 50% 45%, transparent 35%, #000 85%);}
+#frame{position:fixed;inset:.7rem;border:1px solid var(--gold-line);border-radius:.6rem;pointer-events:none;z-index:1}
+#frame::before{content:"";position:absolute;inset:.28rem;border:1px solid rgba(213,188,141,.12);border-radius:.4rem}
+.corner{position:absolute;width:1.7rem;height:1.7rem;color:var(--gold);opacity:.75}
+.corner.tl{left:-.85rem;top:-.85rem}.corner.tr{right:-.85rem;top:-.85rem}.corner.bl{left:-.85rem;bottom:-.85rem}.corner.br{right:-.85rem;bottom:-.85rem}
+.corner svg{width:100%;height:100%;display:block}
+
+/* ---------- Layout ---------- */
+#app{position:fixed;inset:0;z-index:2;padding:1.6rem 2.4rem 1.1rem;display:grid;
+  grid-template-rows:auto 1fr auto auto auto;gap:0;transform:translate(var(--shift-x),var(--shift-y));transition:transform 2s ease}
+
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:4.4rem}
+.brand{display:flex;align-items:center;gap:.9rem}
+.logo{width:3.4rem;height:3.4rem;border-radius:50%;overflow:hidden;position:relative;box-shadow:0 0 0 1px var(--gold-soft),0 0 1.4rem rgba(213,188,141,.15);background:var(--green)}
+.logo video,.logo svg{width:100%;height:100%;object-fit:cover;display:block}
+.logo svg{position:absolute;inset:0}
+.logo.vid svg{display:none}
+.brand-name{display:flex;align-items:baseline;gap:.5rem;line-height:1;direction:ltr}
+.brand-name .lat{font-family:"Cormorant",serif;font-weight:600;font-size:1.9rem;letter-spacing:.42em;color:var(--gold)}
+.brand-name .ar{font-size:2rem;color:var(--cream);font-weight:700}
+.greeting{text-align:center;font-family:"Cormorant",serif;font-style:italic;font-weight:500;font-size:1.5rem;color:var(--cream-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30rem;padding:0 1rem}
+html[dir=rtl] .greeting{font-family:"Amiri",serif;font-style:normal}
+.dates{text-align:end;line-height:1.25}
+.dates .greg{font-size:1.12rem;font-weight:400;color:var(--cream);letter-spacing:.01em}
+.dates .hij{font-size:1rem;color:var(--gold);display:flex;gap:.6rem;justify-content:flex-end;align-items:baseline}
+.dates .hij .ar{font-size:1.15rem}
+
+/* ---------- Hauptbereich ---------- */
+main{display:grid;grid-template-columns:1.42fr auto 1fr;align-items:center;min-height:0}
+.clock{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.time{display:flex;align-items:flex-start;line-height:.82;color:var(--cream)}
+.time .hm{font-size:12.4rem;font-weight:200;letter-spacing:-.035em}
+.time .hm .colon{display:inline-block;transform:translateY(-.06em);margin:0 .02em;color:var(--gold);animation:blink 2s steps(1) infinite}
+@keyframes blink{50%{opacity:.35}}
+.time .sec{font-size:2.6rem;font-weight:300;color:var(--gold);margin-left:.6rem;margin-top:.9rem;width:3.2rem}
+.clock .sub{margin-top:1.1rem;font-size:.95rem;letter-spacing:.32em;text-transform:uppercase;color:var(--cream-dim)}
+.vdivider{width:1px;height:72%;background:linear-gradient(transparent,var(--gold-line) 20%,var(--gold-line) 80%,transparent);position:relative;margin:0 1.6rem}
+.vdivider::after{content:"";position:absolute;left:50%;top:50%;width:.55rem;height:.55rem;border:1px solid var(--gold);transform:translate(-50%,-50%) rotate(45deg);background:var(--green)}
+.next{display:flex;flex-direction:column;align-items:center;text-align:center}
+.next .label{font-size:.82rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.next .pname{display:flex;align-items:baseline;gap:1rem;margin-top:.35rem;line-height:1.1}
+.next .pname .de{font-family:"Cormorant",serif;font-weight:600;font-size:2.7rem;color:var(--cream)}
+.next .pname .ar{font-size:2.6rem;color:var(--gold)}
+.next .at{font-size:1.05rem;color:var(--cream-dim);margin-top:.1rem}
+.countdown{font-size:5.6rem;font-weight:250;line-height:1;margin-top:.55rem;color:var(--cream);letter-spacing:-.02em}
+.countdown.soon{color:var(--gold)}
+.next .extra{margin-top:.7rem;font-size:.95rem;color:var(--cream-dim);min-height:1.3rem}
+.ramadan{margin-top:.9rem;display:none;gap:1.4rem;padding:.55rem 1.1rem;border:1px solid var(--gold-line);border-radius:.6rem;background:rgba(213,188,141,.06)}
+body.is-ramadan .ramadan{display:flex}
+.ramadan .r{display:flex;flex-direction:column;align-items:center;min-width:8.5rem}
+.ramadan .r .k{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.ramadan .r .v{font-size:1.65rem;font-weight:300}
+.ramadan .r .t{font-size:.8rem;color:var(--cream-dim)}
+
+/* ---------- Vers ---------- */
+.verse{position:relative;margin:0 4rem;padding:.9rem 0 1rem;text-align:center;min-height:8.6rem;display:flex;flex-direction:column;justify-content:center;transition:opacity 1.2s ease}
+.verse.fade{opacity:0}
+.verse::before,.verse::after{content:"";position:absolute;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-line),transparent)}
+.verse::before{top:0}.verse::after{bottom:0}
+.verse .v-ar{font-family:"Amiri Quran","Amiri",serif;direction:rtl;color:var(--cream);line-height:1.85;font-size:var(--vs,1.85rem)}
+.verse .v-de{font-family:"Cormorant",serif;font-style:italic;font-weight:500;color:var(--cream-dim);font-size:var(--vd,1.2rem);line-height:1.3;margin-top:.15rem;max-width:62rem;margin-left:auto;margin-right:auto}
+.verse .v-ref{margin-top:.4rem;font-size:.78rem;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.verse .v-ref .ar{font-size:.95rem;letter-spacing:0;text-transform:none;margin:0 .4rem}
+.ayah-mark{font-family:"Amiri Quran","Amiri",serif;color:var(--gold);margin:0 .2em}
+
+/* ---------- Gebetszeiten ---------- */
+.prayers{display:grid;grid-template-columns:1fr 1fr .82fr 1fr 1fr 1fr;gap:.85rem;margin-top:1rem}
+html[dir=rtl] .prayers{direction:rtl}
+.tile{position:relative;border:1px solid var(--gold-line);border-radius:.8rem;padding:.75rem .6rem .8rem;text-align:center;background:linear-gradient(180deg,rgba(255,244,221,.035),rgba(255,244,221,.01));transition:background .8s,opacity .8s,transform .8s}
+.tile .t-ar{font-size:1.75rem;color:var(--gold);line-height:1.2}
+.tile .t-de{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cream-dim);margin-top:.1rem}
+.tile .t-time{font-size:2.55rem;font-weight:300;line-height:1.1;margin-top:.35rem;color:var(--cream)}
+.tile .t-tag{position:absolute;top:.45rem;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
+.tile .t-tag.l{left:.6rem}.tile .t-tag.r{right:.6rem}
+.tile .bell{position:absolute;top:.5rem;right:.6rem;width:.85rem;height:.85rem;opacity:.55;color:var(--gold)}
+html[dir=rtl] .tile .bell{right:auto;left:.6rem}
+.tile .bell.off{opacity:.3}
+.tile.sun{border-style:dashed;background:transparent}
+.tile.sun .t-ar{font-size:1.45rem;color:var(--cream-dim)}
+.tile.sun .t-time{font-size:2.1rem;color:var(--cream-dim)}
+.tile.past{opacity:.5}
+.tile.current{border-color:var(--gold-soft)}
+.tile.next{background:linear-gradient(180deg,#e0cba0,var(--gold));border-color:var(--gold);transform:translateY(-.3rem);box-shadow:0 .7rem 2rem rgba(0,0,0,.35),0 0 2.2rem rgba(213,188,141,.25);opacity:1}
+.tile.next .t-ar,.tile.next .t-time{color:var(--green)}
+.tile.next .t-de,.tile.next .t-tag{color:rgba(16,39,31,.75)}
+.tile.next .bell{color:var(--green);opacity:.7}
+.tile .t-in{display:none;font-size:.78rem;color:rgba(16,39,31,.8);margin-top:.1rem}
+.tile.next .t-in{display:block}
+
+/* ---------- Statuszeile ---------- */
+footer{display:flex;justify-content:space-between;align-items:center;margin-top:.75rem;font-size:.72rem;color:rgba(255,244,221,.42);height:1.6rem}
+footer .status{display:flex;gap:.9rem;align-items:center;white-space:nowrap;overflow:hidden}
+footer .warn{color:#e9c27a}
+footer .dot{display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:rgba(255,244,221,.3);margin-right:.35rem;vertical-align:middle}
+footer .dot.ok{background:#8fbf98}footer .dot.bad{background:#e3a35b}
+footer .tools{display:flex;gap:.4rem}
+.iconbtn{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid transparent;background:transparent;color:rgba(255,244,221,.45);display:grid;place-items:center;cursor:pointer}
+.iconbtn:active{border-color:var(--gold-line);color:var(--gold)}
+.iconbtn svg{width:1.15rem;height:1.15rem}
+#audioPill{display:none;align-items:center;gap:.5rem;padding:.35rem .9rem;border-radius:2rem;border:1px solid var(--gold-soft);color:var(--gold);background:rgba(16,39,31,.85);font-size:.8rem;cursor:pointer}
+body.audio-locked #audioPill{display:inline-flex}
+
+/* ---------- Nacht ---------- */
+#dim{position:fixed;inset:0;background:#000;opacity:var(--dim);pointer-events:none;z-index:50;transition:opacity 3s ease}
+
+/* ---------- Overlays ---------- */
+.overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;
+  background:radial-gradient(ellipse at 50% 45%,#193e31,#081611)}
+.overlay.show{display:flex}
+#start .s-logo{width:9rem;height:9rem;color:var(--gold);margin-bottom:1.6rem;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#start .s-title{font-family:"Cormorant",serif;font-weight:600;font-size:3.6rem;letter-spacing:.5em;color:var(--gold);margin-right:-.5em}
+#start .s-ar{font-size:3.4rem;color:var(--cream);margin-top:-.2rem}
+#start .s-hint{margin-top:2.2rem;font-size:1.25rem;color:var(--cream);padding:.9rem 2.2rem;border:1px solid var(--gold-soft);border-radius:3rem;animation:pulse 2.4s ease-in-out infinite}
+#start .s-small{margin-top:1rem;font-size:.85rem;color:var(--cream-dim);max-width:40rem;line-height:1.5}
+@keyframes pulse{50%{box-shadow:0 0 0 .6rem rgba(213,188,141,.08)}}
+
+#adhanOv .a-top{font-size:2rem;color:var(--gold);letter-spacing:.05em}
+#adhanOv .a-name{font-size:9rem;line-height:1.2;color:var(--cream)}
+#adhanOv .a-de{font-family:"Cormorant",serif;font-size:2.4rem;font-weight:600;color:var(--gold);letter-spacing:.12em}
+#adhanOv .a-time{font-size:1.4rem;color:var(--cream-dim);margin-top:.4rem}
+#adhanOv .a-muezzin{font-size:1rem;color:var(--cream-dim);margin-top:1.4rem;min-height:1.3rem}
+#adhanOv .a-btns{display:flex;gap:1rem;margin-top:2rem}
+.btn{font:inherit;font-size:1.05rem;padding:.85rem 1.9rem;border-radius:3rem;border:1px solid var(--gold-soft);background:rgba(213,188,141,.08);color:var(--cream);cursor:pointer;min-height:3.2rem}
+.btn.primary{background:var(--gold);color:var(--green);border-color:var(--gold);font-weight:600}
+.btn:active{transform:scale(.97)}
+.btn.small{font-size:.9rem;padding:.6rem 1.2rem;min-height:2.6rem}
+
+/* ---------- Einstellungen ---------- */
+#settings{z-index:120;align-items:stretch;justify-content:stretch;background:#081611;text-align:start}
+.set-wrap{display:grid;grid-template-columns:15rem 1fr;width:100%;height:100%}
+.set-nav{border-inline-end:1px solid var(--gold-line);padding:1.6rem 1rem;display:flex;flex-direction:column;gap:.35rem;overflow-y:auto}
+.set-nav h2{font-family:"Cormorant",serif;font-weight:600;color:var(--gold);font-size:1.6rem;letter-spacing:.2em;margin:0 .6rem 1rem}
+.set-nav button{font:inherit;text-align:start;font-size:1.05rem;padding:.85rem 1rem;border-radius:.6rem;border:0;background:transparent;color:var(--cream-dim);cursor:pointer}
+.set-nav button.on{background:rgba(213,188,141,.12);color:var(--cream)}
+.set-nav .close{margin-top:auto;border:1px solid var(--gold-soft);color:var(--gold);text-align:center}
+.set-body{overflow-y:auto;padding:1.6rem 2.4rem 4rem;-webkit-overflow-scrolling:touch}
+.set-body h3{font-family:"Cormorant",serif;font-weight:600;font-size:1.7rem;color:var(--gold);margin:0 0 1rem}
+.set-body h4{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin:1.6rem 0 .6rem}
+.row{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.75rem 0;border-bottom:1px solid rgba(213,188,141,.1);min-height:3.6rem}
+.row .lbl{font-size:1.02rem;color:var(--cream)}
+.row .hint{font-size:.8rem;color:var(--cream-dim);margin-top:.2rem;line-height:1.4;max-width:40rem}
+.row .ctl{flex-shrink:0;display:flex;align-items:center;gap:.6rem}
+.set-body select,.set-body input[type=text],.set-body input[type=url],.set-body input[type=number],.set-body input[type=time]{font:inherit;font-size:1rem;background:rgba(255,244,221,.06);color:var(--cream);border:1px solid var(--gold-line);border-radius:.5rem;padding:.6rem .8rem;min-height:2.8rem;min-width:14rem;user-select:text;-webkit-user-select:text}
+.set-body input[type=number]{min-width:7rem}
+.set-body select option{background:#0f251e;color:var(--cream)}
+.set-body input[type=range]{width:16rem;accent-color:var(--gold);height:2.4rem}
+.toggle{position:relative;width:3.6rem;height:2rem;border-radius:2rem;background:rgba(255,244,221,.15);border:0;cursor:pointer;transition:background .25s}
+.toggle::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--cream);transition:transform .25s}
+.toggle.on{background:var(--gold)}.toggle.on::after{transform:translateX(1.6rem);background:var(--green)}
+html[dir=rtl] .toggle.on::after{transform:translateX(-1.6rem)}
+html[dir=rtl] .toggle::after{left:auto;right:.2rem}
+.stepper{display:flex;align-items:center;gap:.4rem}
+.stepper button{width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--gold-line);background:transparent;color:var(--gold);font-size:1.3rem;cursor:pointer}
+.stepper .val{min-width:4.6rem;text-align:center;font-size:1.05rem}
+.results{display:flex;flex-direction:column;gap:.3rem;margin-top:.5rem}
+.results button{font:inherit;text-align:start;padding:.7rem .9rem;border-radius:.5rem;border:1px solid var(--gold-line);background:transparent;color:var(--cream);cursor:pointer;font-size:.95rem}
+.diag{font-family:ui-monospace,Menlo,monospace;font-size:.82rem;line-height:1.6;color:var(--cream-dim);white-space:pre-wrap;user-select:text;-webkit-user-select:text;background:rgba(0,0,0,.25);border-radius:.5rem;padding:1rem}
+.note{font-size:.88rem;line-height:1.55;color:var(--cream-dim);margin:.4rem 0 .8rem}
+.badge{display:inline-block;font-size:.7rem;letter-spacing:.08em;padding:.15rem .5rem;border-radius:1rem;border:1px solid var(--gold-soft);color:var(--gold);margin-inline-start:.5rem;vertical-align:middle}
+.badge.exp{border-color:#e3a35b;color:#e9c27a}
+
+body.night .verse .v-de{opacity:.8}
+@media (max-aspect-ratio:4/3){ :root{font-size:min(1.45vw,2vh)} .verse{margin:0 1rem} }
+</style>
+</head>
+<body class="audio-locked">
+<div id="bg"></div>
+<div id="frame">
+  <span class="corner tl"><svg viewBox="0 0 40 40"><path d="M20 3 25 15 37 20 25 25 20 37 15 25 3 20 15 15Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg></span>
+  <span class="corner tr"><svg viewBox="0 0 40 40"><path d="M20 3 25 15 37 20 25 25 20 37 15 25 3 20 15 15Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg></span>
+  <span class="corner bl"><svg viewBox="0 0 40 40"><path d="M20 3 25 15 37 20 25 25 20 37 15 25 3 20 15 15Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg></span>
+  <span class="corner br"><svg viewBox="0 0 40 40"><path d="M20 3 25 15 37 20 25 25 20 37 15 25 3 20 15 15Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg></span>
+</div>
+
+<div id="app">
+  <header>
+    <div class="brand">
+      <div class="logo" id="logo">
+        <video id="logoVid" muted loop playsinline autoplay preload="auto" disablepictureinpicture aria-hidden="true">
+          <source src="media/noor-loop.mp4" type="video/mp4">
+          <source src="media/noor-loop.webm" type="video/webm">
+        </video>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#10271F"/><g fill="none" stroke="#D5BC8D" stroke-width="2.2"><path d="M50 14 75.5 24.5 86 50 75.5 75.5 50 86 24.5 75.5 14 50 24.5 24.5Z"/><path d="M50 14 86 50 50 86 14 50Z"/><path d="M24.5 24.5 75.5 24.5 75.5 75.5 24.5 75.5Z"/></g><circle cx="50" cy="50" r="8.5" fill="#FFF4DD"/></svg>
+      </div>
+      <div class="brand-name"><span class="lat">NOOR</span><span class="ar">نور</span></div>
+    </div>
+    <div class="greeting" id="greeting"></div>
+    <div class="dates">
+      <div class="greg" id="gregDate">&nbsp;</div>
+      <div class="hij"><span id="hijriDe"></span><span class="ar" id="hijriAr"></span></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="clock">
+      <div class="time num"><span class="hm" id="hm">--<span class="colon">:</span>--</span><span class="sec" id="sec"></span></div>
+      <div class="sub" id="clockSub"></div>
+    </div>
+    <div class="vdivider"></div>
+    <div class="next">
+      <div class="label" id="nextLabel">Nächstes Gebet</div>
+      <div class="pname"><span class="de" id="nextDe">—</span><span class="ar" id="nextAr"></span></div>
+      <div class="at" id="nextAt"></div>
+      <div class="countdown num" id="countdown">--:--:--</div>
+      <div class="extra" id="nextExtra"></div>
+      <div class="ramadan" id="ramadanBox">
+        <div class="r"><span class="k" id="rSuhoorK">Suhoor endet</span><span class="v num" id="rSuhoorV">--:--</span><span class="t num" id="rSuhoorT"></span></div>
+        <div class="r"><span class="k" id="rIftarK">Iftar</span><span class="v num" id="rIftarV">--:--</span><span class="t num" id="rIftarT"></span></div>
+      </div>
+    </div>
+  </main>
+
+  <section class="verse" id="verse" aria-live="off">
+    <div class="v-ar" id="vAr"></div>
+    <div class="v-de" id="vDe"></div>
+    <div class="v-ref" id="vRef"></div>
+  </section>
+
+  <section class="prayers" id="prayers"></section>
+
+  <footer>
+    <div class="status" id="status"></div>
+    <div class="tools">
+      <span id="audioPill" role="button">🔈 <span id="audioPillTxt">Tippen, um den Adhan zu aktivieren</span></span>
+      <button class="iconbtn" id="btnFull" aria-label="Vollbild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="iconbtn" id="btnSettings" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+  </footer>
+</div>
+
+<div id="dim"></div>
+
+<div class="overlay show" id="start">
+  <svg class="s-logo" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M50 8 79.7 20.3 92 50 79.7 79.7 50 92 20.3 79.7 8 50 20.3 20.3Z"/><path d="M50 8 92 50 50 92 8 50Z"/><path d="M20.3 20.3H79.7V79.7H20.3Z"/><circle cx="50" cy="50" r="13"/></g><circle cx="50" cy="50" r="5" fill="#FFF4DD"/></svg>
+  <div class="s-title">NOOR</div>
+  <div class="s-ar ar">نور</div>
+  <div class="s-hint" id="startHint">Bismillah – zum Starten tippen</div>
+  <div class="s-small" id="startSmall">Ein Tippen aktiviert Adhan-Ton, Vollbild und Bildschirm-Wachhalten.</div>
+</div>
+
+<div class="overlay" id="adhanOv">
+  <div class="a-top ar">اللّٰهُ أَكْبَر</div>
+  <div class="a-name ar" id="aName"></div>
+  <div class="a-de" id="aDe"></div>
+  <div class="a-time num" id="aTime"></div>
+  <div class="a-muezzin" id="aMuezzin"></div>
+  <div class="a-btns">
+    <button class="btn primary" id="aPlay" style="display:none">▶ Adhan abspielen</button>
+    <button class="btn" id="aStop">Adhan beenden</button>
+  </div>
+</div>
+
+<div class="overlay" id="settings">
+  <div class="set-wrap">
+    <nav class="set-nav" id="setNav"></nav>
+    <div class="set-body" id="setBody"></div>
+  </div>
+</div>
+
+<script src="vendor/adhan.min.js"></script>
+<script src="data/verses.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
